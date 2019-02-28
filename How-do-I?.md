@@ -97,4 +97,29 @@ You can plot what I call a slice of a linear regression, for a simple linear reg
 ```
 
 ## Perform autocorrelation analysis?
-TODO
+You can use the functions inside the the ACF module.
+
+```fsharp
+    let myAcf = 
+      myDataSeries
+      |> ACF.acf
+
+    let myAcfWithMaxOf10Lags =
+      ACF.acfN 10 myDataSeries
+```
+This returns a value of type ACF.t, you can the call accessor functions to get the auto correlations and the significance bound.
+
+```fsharp
+    ACF.autoCorrelations myAcf // This will give you the auto correlation as series, where the key is the associated lag.
+    
+    ACF.bound myAcf // This will give you the minimum level of significans that the absolute value of your autocorrelations should be greater than or equal to.
+```
+
+However most often what you want to see first is a visual representation of how the autocorrelations look. The charting package has this builtin
+
+```fsharp
+  open Deedle.Extras.Charting
+  
+  ACF.Plot myAcf
+```
+This will render a chart that looks much like the one from the corresponding function in R.
